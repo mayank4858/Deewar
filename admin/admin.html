@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Deewar Admin</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login" class="card">
+      <h2>Deewar Admin</h2>
+      <input id="pw" type="password" placeholder="Admin password" style="width: 100%" /><button
+        class="btn"
+        id="go"
+        style="width: 100%; margin-top: 8px"
+      >
+        Login
+      </button>
+      <p id="le" class="sm"></p>
+    </div>
+    <div id="app" class="hide">
+      <header>
+        <b>DEEWAR ADMIN</b>
+        <nav>
+          <button data-t="q" class="on">Customer queries <span class="badge" id="nb">0</span></button
+          ><button data-t="c">Catalogues</button><button data-t="d">Dealers</button>
+        </nav>
+        <span class="sp"></span><a href="/" target="_blank" style="color: #fff">View site ↗</a
+        ><button class="btn g s" id="lo">Logout</button>
+      </header>
+      <main>
+        <section id="tq">
+          <div class="card">
+            <input id="qs" placeholder="Search name / phone / item…" /><select id="qt">
+              <option value="">All types</option>
+              <option>Quote</option>
+              <option>Dealer</option>
+              <option>Distributor</option>
+              <option>Enquiry</option></select
+            ><select id="qst">
+              <option value="">All status</option>
+              <option>New</option>
+              <option>Called</option>
+              <option>Quoted</option>
+              <option>Closed</option>
+            </select>
+            <a class="btn s" href="/api/admin/inquiries.csv" style="text-decoration: none"
+              >⬇ Download Excel/CSV</a
+            >
+            <span class="sm" id="qc"></span>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Items</th>
+                    <th>Place / Dealer</th>
+                    <th>Status</th>
+                    <th>Note</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="qb"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="tc" class="hide">
+          <div class="card">
+            <h3>Add new catalogue</h3>
+            <input id="cn" placeholder="Catalogue name" /><input
+              id="cf"
+              list="fams"
+              placeholder="Family (e.g. PVC Panels)"
+            /><datalist id="fams">
+              <option>UV Sheets & Film</option>
+              <option>PVC Panels</option>
+              <option>Fluted Panels</option>
+              <option>WPC Louvers</option></datalist
+            ><button class="btn" id="ca">Create</button>
+            <p class="sm">
+              After creating, upload design images inside it. File name becomes the design code (e.g. “PLD
+              2001.jpg” → PLD 2001). JPG / PNG / WebP, up to 8 MB each.
+            </p>
+          </div>
+          <div id="cl"></div>
+          <div class="card">
+            <h3>Original catalogues on the site</h3>
+            <p class="sm">You can hide or show these. (The 7 used on the home page cannot be hidden.)</p>
+            <div id="bl"></div>
+          </div>
+        </section>
+        <section id="td" class="hide">
+          <div class="card">
+            <h3>Add dealer</h3>
+            <input id="dn" placeholder="Dealer name" /><input id="dp" placeholder="Phone" /><select
+              id="ds"
+            ></select
+            ><input id="dc" list="cities" placeholder="City / district" /><datalist id="cities"></datalist
+            ><br /><input id="du" placeholder="Login username" /><input
+              id="dpw"
+              placeholder="Login password (6+)"
+              type="text"
+            /><button class="btn" id="da">Add</button>
+            <p class="sm">
+              Username + password let this dealer log in from the website Login button and see only their own
+              queries.
+            </p>
+          </div>
+          <div class="card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>State</th>
+                  <th>City</th>
+                  <th>Login</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="db"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/js/locations.js"></script>
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>
